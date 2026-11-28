@@ -1,3 +1,4 @@
+
 import { useState } from "react";
 import "./StudentForm.css";
 
@@ -49,7 +50,12 @@ function StudentForm({
       setFormData({ ...formData, image: URL.createObjectURL(fichier) });
     }
   }
-
+ const reader = new FileReader();
+  reader.onload = () => {
+    setFormData((ancien) => ({ ...ancien, image: reader.result }));
+  };
+  reader.readAsDataURL(fichier);
+}
   function validerFormulaire() {
     const nouvellesErreurs = {};
 
@@ -221,6 +227,6 @@ function StudentForm({
       </div>
     </form>
   );
-}
+
 
 export default StudentForm;

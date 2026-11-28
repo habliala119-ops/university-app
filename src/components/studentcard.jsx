@@ -1,9 +1,15 @@
+import { useState } from "react";
+import { Link } from "react-router-dom";
 import "./StudentCard.css";
 import defaultImage from "../assets/lol.jpeg";
 
 function StudentCard(props) {
-  const ville = props.ville || "Non renseignée";
+   const [coordonneesVisibles, setCoordonneesVisibles] = useState(false);
+   const ville = props.ville || "Non renseignée";
   const image = props.image || defaultImage;
+ function basculerCoordonnees() {
+    setCoordonneesVisibles(!coordonneesVisibles);
+  }
 
   return (
     <div className="card">
@@ -33,11 +39,25 @@ function StudentCard(props) {
         <strong>Ville :</strong> {ville}
       </p>
 
-      <a className="btn" href={`mailto:${props.email}`}>
-        Contacter
-      </a>
-    </div>
-  );
-}
+        <div className="card-buttons">
+        {/* Texte du bouton avec un ternaire */}
+        <button onClick={basculerCoordonnees}>
+          {coordonneesVisibles
+            ? "Masquer les coordonnées"
+            : "Afficher les coordonnées"}
+        </button>
 
+
+  <Link className="btn" to={`/etudiants/${props.id}`}>
+        Détails
+        </Link>
+
+  <button onClick={props.onModifier}>Modifier</button>
+        <button className="danger" onClick={props.onSupprimer}>
+          Supprimer
+        </button>
+      </div>
+    </div>
+);
+}
 export default StudentCard;
