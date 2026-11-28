@@ -11,8 +11,8 @@ import Contact from "./pages/Contact.jsx";
 import NotFound from "./pages/NotFound.jsx";
 import { StudentProvider } from "./context/StudentProvider.jsx";
 function App() {
-  return(
-   <StudentProvider>
+   return (
+    <StudentProvider>
       <BrowserRouter>
         <div className="app">
           <Header />
@@ -33,6 +33,7 @@ function App() {
       </BrowserRouter>
     </StudentProvider>
   );
+  
 }
 
 export default App;

@@ -7,7 +7,8 @@ import "./DetailEtudiant.css";
 function DetailEtudiant() {
   const { id } = useParams();
   const { etudiants } = useContext(StudentContext);
-   if (!etudiant) {
+  const etudiant = etudiants.find((e) => String(e.id) === id);
+  if (!etudiant) {
     return (
       <section className="panel">
         <h2>Étudiant introuvable !</h2>

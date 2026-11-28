@@ -21,8 +21,7 @@ function StudentForm({
   onModifierEtudiant,
   onAnnuler,
 }) {
-  // Un seul état pour tous les champs.
-  // Si on modifie un étudiant, les champs sont préremplis avec ses infos.
+  
   const [formData, setFormData] = useState({
     nom: etudiantAModifier?.nom || "",
     prenom: etudiantAModifier?.prenom || "",
@@ -44,17 +43,17 @@ function StudentForm({
   }
 
   // Image choisie depuis l'ordinateur
-  function handleImage(e) {
-    const fichier = e.target.files[0];
-    if (fichier) {
-      setFormData({ ...formData, image: URL.createObjectURL(fichier) });
-    }
-  }
- const reader = new FileReader();
+    function handleImage(e) {
+  const fichier = e.target.files[0];
+  if (!fichier) return;
+
+  const reader = new FileReader();
   reader.onload = () => {
     setFormData((ancien) => ({ ...ancien, image: reader.result }));
   };
   reader.readAsDataURL(fichier);
+}
+
 }
   function validerFormulaire() {
     const nouvellesErreurs = {};
@@ -95,7 +94,7 @@ function StudentForm({
       onAjouterEtudiant(formData);
       setFormData(formulaireVide); // on vide le formulaire après l'ajout
     }
-  }
+  
 
   return (
     <form onSubmit={handleSubmit} className="student-form" noValidate>
@@ -165,6 +164,7 @@ function StudentForm({
           <option value="GLSI">GLSI</option>
           <option value="DSI">DSI</option>
           <option value="RSI">RSI</option>
+          <option value="RT">RT</option>
           <option value="LCS">LCS</option>
           <option value="LBC">LBC</option>
         </select>
@@ -227,6 +227,6 @@ function StudentForm({
       </div>
     </form>
   );
-
+  }
 
 export default StudentForm;

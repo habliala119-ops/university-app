@@ -1,10 +1,20 @@
-import { useContext } from "react";
+import { useContext, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { StudentContext } from "../context/StudentContext";
+import { getStudents } from "../services/studentService";
 import "./Home.css";
 
 function Home() {
-  const { etudiants } = useContext(StudentContext);
+  const { etudiants, setEtudiants } = useContext(StudentContext);
+
+  // Si la liste est vide, on la charge depuis le backend
+  useEffect(() => {
+    if (etudiants.length === 0) {
+      getStudents()
+        .then((data) => setEtudiants(data))
+        .catch((error) => console.log(error.message));
+    }
+  }, [etudiants.length, setEtudiants]);
 
   return (
     <section className="panel home">
