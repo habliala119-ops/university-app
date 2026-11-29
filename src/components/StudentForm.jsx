@@ -1,8 +1,6 @@
-
 import { useState } from "react";
 import "./StudentForm.css";
 
-// Valeurs vides : utilisées en mode ajout et pour vider le formulaire
 const formulaireVide = {
   nom: "",
   prenom: "",
@@ -21,7 +19,7 @@ function StudentForm({
   onModifierEtudiant,
   onAnnuler,
 }) {
-  
+
   const [formData, setFormData] = useState({
     nom: etudiantAModifier?.nom || "",
     prenom: etudiantAModifier?.prenom || "",
@@ -34,16 +32,13 @@ function StudentForm({
     image: etudiantAModifier?.image || "",
   });
 
-  // Les messages d'erreur ({} = aucune erreur au départ)
   const [erreurs, setErreurs] = useState({});
 
-  // Met à jour UN champ en gardant les autres
   function handleChange(e) {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   }
 
-  // Image choisie depuis l'ordinateur
-    function handleImage(e) {
+  function handleImage(e) {
   const fichier = e.target.files[0];
   if (!fichier) return;
 
@@ -54,7 +49,6 @@ function StudentForm({
   reader.readAsDataURL(fichier);
 }
 
-}
   function validerFormulaire() {
     const nouvellesErreurs = {};
 
@@ -77,24 +71,23 @@ function StudentForm({
     }
 
     setErreurs(nouvellesErreurs);
-    // true si aucune erreur
     return Object.keys(nouvellesErreurs).length === 0;
   }
 
   function handleSubmit(e) {
-    e.preventDefault(); // empêche le rechargement de la page
+    e.preventDefault();
 
     if (!validerFormulaire()) {
-      return; // il y a des erreurs : on s'arrête
+      return; 
     }
 
     if (etudiantAModifier) {
       onModifierEtudiant({ ...etudiantAModifier, ...formData });
     } else {
       onAjouterEtudiant(formData);
-      setFormData(formulaireVide); // on vide le formulaire après l'ajout
+      setFormData(formulaireVide); 
     }
-  
+  }
 
   return (
     <form onSubmit={handleSubmit} className="student-form" noValidate>
@@ -227,6 +220,6 @@ function StudentForm({
       </div>
     </form>
   );
-  }
+}
 
 export default StudentForm;
